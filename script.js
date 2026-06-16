@@ -3,6 +3,7 @@ const sideMenu = document.getElementById("sideMenu");
 const mainContent = document.getElementById("mainContent");
 const siteTitle = document.getElementById("siteTitle");
 const pageDescription = document.getElementById("pageDescription");
+const header = document.querySelector("header");
 
 const portfolioData = window.PORTFOLIO_DATA;
 
@@ -21,9 +22,23 @@ let certs = [];
 let currentIndex = 0;
 
 applySiteMetadata();
+updateMenuPosition();
 
 menuToggle.addEventListener("click", () => {
-  sideMenu.classList.toggle("hidden");
+  if (sideMenu.classList.contains("hidden")) {
+    updateMenuPosition();
+    sideMenu.classList.remove("hidden");
+    menuToggle.setAttribute("aria-expanded", "true");
+  } else {
+    hideMenu();
+  }
+});
+
+window.addEventListener("resize", updateMenuPosition);
+window.addEventListener("scroll", () => {
+  if (!sideMenu.classList.contains("hidden")) {
+    updateMenuPosition();
+  }
 });
 
 function applySiteMetadata() {
@@ -40,6 +55,16 @@ function applySiteMetadata() {
 
 function hideMenu() {
   sideMenu.classList.add("hidden");
+  menuToggle.setAttribute("aria-expanded", "false");
+}
+
+function updateMenuPosition() {
+  if (!header) {
+    return;
+  }
+
+  const headerBottom = header.getBoundingClientRect().bottom;
+  sideMenu.style.top = `${headerBottom}px`;
 }
 
 function formatUrlForDisplay(url) {

@@ -56,9 +56,18 @@ header h1 {
 }
 
 nav {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  width: min(340px, calc(100vw - 2rem));
   background: var(--teal-soft);
   color: #fff;
   padding: 1rem;
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  z-index: 19;
 }
 
 nav ul {
@@ -461,6 +470,12 @@ iframe + p {
 }
 
 @media (max-width: 720px) {
+  nav {
+    left: 0.75rem;
+    width: calc(100vw - 1.5rem);
+    max-height: calc(100vh - 4.5rem);
+  }
+
   main {
     padding: 1rem;
   }
