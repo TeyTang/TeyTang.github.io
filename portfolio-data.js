@@ -112,6 +112,21 @@ window.PORTFOLIO_DATA = {
   ],
   projects: [
     {
+      title: "Pine Ridge Hardware",
+      description:
+        "A responsive storefront demo where homeowners and contractors can browse tools, compare prices, and save a shopping cart between visits.",
+      stack: ["HTML", "CSS Grid", "JavaScript", "localStorage", "GitHub Pages"],
+      links: [
+        { label: "GitHub Repo", url: "https://github.com/TeyTang/pine-ridge-hardware", fallback: "Repository unavailable" },
+        { label: "Live Demo", url: "https://teytang.github.io/pine-ridge-hardware/", fallback: "Demo unavailable" }
+      ],
+      features: [
+        "Combined live search, category filters, and sorting by price or name in one catalog.",
+        "Made result counts and cart updates available to screen readers.",
+        "Recalculated totals as shoppers changed quantities or removed items, and restored saved carts on return visits."
+      ]
+    },
+    {
       title: "Personal Portfolio Website",
       description:
         "A responsive GitHub Pages portfolio designed to present software experience, certifications, technical background, and selected project work in a clear developer-focused format.",
@@ -228,7 +243,13 @@ window.PORTFOLIO_DATA = {
     }
   ],
   certifications: {
-    defaultId: "sqlcert"
+    defaultId: "sqlcert",
+    categories: {
+      software: "Software & Cybersecurity",
+      mobile: "Mobile Development Coursework",
+      automation: "Industrial Automation",
+      trades: "Trades & Safety"
+    }
   },
   galleryImages: [
     "gallery/image1.jpeg",

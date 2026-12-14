@@ -429,21 +429,20 @@ function loadCertList(select) {
   fetch("certs.json")
     .then((response) => response.json())
     .then((data) => {
-      certs = data;
-      certs.sort((first, second) => first.name.toLowerCase().localeCompare(second.name.toLowerCase()));
+      const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+      certs = data.sort((first, second) => byName.compare(first.name, second.name));
 
-      select.innerHTML = "";
-
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.text = "--Choose a certification/diploma--";
-      select.appendChild(placeholder);
+      const groups = new Map();
+      for (const [category, label] of Object.entries(portfolioData.certifications.categories)) {
+        const group = document.createElement("optgroup");
+        group.label = label;
+        groups.set(category, group);
+        select.appendChild(group);
+      }
 
       certs.forEach((cert) => {
-        const option = document.createElement("option");
-        option.value = cert.id;
-        option.text = cert.name;
-        select.appendChild(option);
+        const group = groups.get(cert.category) || select;
+        group.appendChild(new Option(cert.name, cert.id));
       });
 
       const defaultCertId = portfolioData.certifications.defaultId || "";
@@ -466,10 +465,21 @@ function loadCert(id) {
   }
 
   if (cert) {
-    certViewer.innerHTML = `
-      <h3>${cert.name}</h3>
-      <iframe src="${cert.file}" title="${cert.name}" onerror='this.outerHTML = "<p>Unable to load PDF. <a href=\\"${cert.file}\\" target=\\"_blank\\">Click here to view directly</a>.</p>"'></iframe>
-    `;
+    const heading = document.createElement("h3");
+    heading.textContent = cert.name;
+
+    const frame = document.createElement("iframe");
+    frame.title = cert.name;
+    frame.src = cert.file.split("/").map(encodeURIComponent).join("/");
+
+    const link = document.createElement("a");
+    link.className = "text-download";
+    link.href = frame.src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open PDF in a new tab";
+
+    certViewer.replaceChildren(heading, frame, link);
   } else {
     certViewer.innerHTML = "<p>Please select a certificate.</p>";
   }
