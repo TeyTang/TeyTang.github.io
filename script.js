@@ -1,744 +1,200 @@
-const menuToggle = document.getElementById("menuToggle");
-const sideMenu = document.getElementById("sideMenu");
-const mainContent = document.getElementById("mainContent");
-const siteTitle = document.getElementById("siteTitle");
-const pageDescription = document.getElementById("pageDescription");
-const header = document.querySelector("header");
+const { contact, intro, about, skills, experience, projects, education, certifications } = window.PORTFOLIO_DATA;
+const select = document.getElementById("certSelect");
+const certViewer = document.getElementById("certViewer");
+const certStatus = document.getElementById("certStatus");
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("sideMenu");
 
-const portfolioData = window.PORTFOLIO_DATA;
+const icons = {
+  diagonal: '<path d="M5 19 19 5M6 5h13v13"/>',
+  down: '<path d="M12 3v18m-7-7 7 7 7-7"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.73-1.55-2.57-.3-5.28-1.29-5.28-5.74 0-1.26.45-2.3 1.19-3.11-.12-.3-.52-1.48.11-3.07 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.59.23 2.77.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.46-2.71 5.44-5.3 5.73.42.36.79 1.07.79 2.15v3.18c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/>',
+  linkedin: '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5ZM5 9h3v10H5zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9h3v1.4c.55-1 1.6-1.7 3-1.7 3 0 3.5 1.8 3.5 4.6V19h-3v-5.2c0-1.2-.1-2.4-1.6-2.4S13 12.5 13 13.8V19h-3Z"/>'
+};
 
-if (!portfolioData) {
-  throw new Error("portfolio-data.js did not load correctly.");
+function icon(name) {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 }
 
-const socialLinks = [
-  { key: "linkedin", icon: "fab fa-linkedin", label: "LinkedIn" },
-  { key: "github", icon: "fab fa-github", label: "GitHub" }
-];
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+}
 
-const galleryImages = portfolioData.galleryImages || [];
-
-let certs = [];
-let currentIndex = 0;
-
-applySiteMetadata();
-updateMenuPosition();
-
-menuToggle.addEventListener("click", () => {
-  if (sideMenu.classList.contains("hidden")) {
-    updateMenuPosition();
-    sideMenu.classList.remove("hidden");
-    menuToggle.setAttribute("aria-expanded", "true");
-  } else {
-    hideMenu();
+toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    toggle.focus();
   }
 });
-
-window.addEventListener("resize", updateMenuPosition);
-window.addEventListener("scroll", () => {
-  if (!sideMenu.classList.contains("hidden")) {
-    updateMenuPosition();
-  }
+document.addEventListener("click", (event) => {
+  if (!toggle.contains(event.target)) setMenu(false);
 });
-
-function applySiteMetadata() {
-  if (siteTitle) {
-    siteTitle.textContent = portfolioData.site.name;
-  }
-
-  if (pageDescription) {
-    pageDescription.content = portfolioData.site.pageDescription;
-  }
-
-  document.title = portfolioData.site.pageTitle;
-}
-
-function hideMenu() {
-  sideMenu.classList.add("hidden");
-  menuToggle.setAttribute("aria-expanded", "false");
-}
-
-function updateMenuPosition() {
-  if (!header) {
-    return;
-  }
-
-  const headerBottom = header.getBoundingClientRect().bottom;
-  sideMenu.style.top = `${headerBottom}px`;
-}
-
-function formatUrlForDisplay(url) {
-  try {
-    const parsed = new URL(url);
-    return `${parsed.hostname.replace(/^www\./, "")}${parsed.pathname}`.replace(/\/$/, "");
-  } catch (error) {
-    return url;
-  }
-}
-
-function getResumeContactItems() {
-  const items = [];
-  const { email, phone, location, portfolio, github, linkedin } = portfolioData.contact;
-
-  if (email) {
-    items.push(email);
-  }
-
-  if (phone) {
-    items.push(phone);
-  }
-
-  if (location) {
-    items.push(location);
-  }
-
-  if (portfolio) {
-    items.push(`Portfolio: ${formatUrlForDisplay(portfolio)}`);
-  }
-
-  if (github) {
-    items.push(`GitHub: ${formatUrlForDisplay(github)}`);
-  }
-
-  if (linkedin) {
-    items.push(`LinkedIn: ${formatUrlForDisplay(linkedin)}`);
-  }
-
-  return items;
-}
-
-function getResumeProjects() {
-  const selectedTitles = portfolioData.resume.projectTitles || [];
-
-  if (!selectedTitles.length) {
-    return portfolioData.projects;
-  }
-
-  return portfolioData.projects.filter((project) => selectedTitles.includes(project.title));
-}
+document.addEventListener("focusin", (event) => {
+  if (!nav.contains(event.target) && event.target !== toggle) setMenu(false);
+});
+window.matchMedia("(min-width: 901px)").addEventListener("change", () => setMenu(false));
 
 function renderSocialLinks() {
-  const links = socialLinks
-    .map((item) => {
-      const url = portfolioData.contact[item.key];
-      if (!url) {
-        return "";
-      }
-
-      return `
-        <a href="${url}" target="_blank" rel="noopener noreferrer" title="${item.label}">
-          <i class="${item.icon}"></i>
-        </a>
-      `;
-    })
-    .join("");
-
-  return `<div class="social-links">${links}</div>`;
-}
-
-function renderSectionHeader(title, intro) {
-  return `
-    <div class="section-heading">
-      <h2>${title}</h2>
-      ${intro ? `<p>${intro}</p>` : ""}
-    </div>
-  `;
+  const resume = contact.publicResumeUrl
+    ? `<a class="resume-link" href="${contact.publicResumeUrl}" download>Download résumé <span class="visually-hidden">(PDF)</span>${icon("down")}</a>`
+    : "";
+  return `<a href="${contact.github}">${icon("github")} GitHub</a>
+          <a href="${contact.linkedin}">${icon("linkedin")} LinkedIn</a>${resume}`;
 }
 
 function renderTagList(items) {
-  return `
-    <div class="tag-list">
-      ${items.map((item) => `<span class="tag">${item}</span>`).join("")}
-    </div>
-  `;
+  return `<ul class="tag-list">${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
 }
 
-function renderProjectLinks(links) {
-  return `
-    <div class="link-list">
-      ${links
-        .map((link) =>
-          link.url
-            ? `
-              <a class="link-pill" href="${link.url}" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>${link.label}</span>
-              </a>
-            `
-            : `<span class="link-pill unavailable">${link.label}: ${link.fallback}</span>`
-        )
-        .join("")}
+function renderProject(project) {
+  // Only explicitly public projects can expose screenshots or external links.
+  const isPublic = project.visibility === "public";
+  const media = isPublic && project.screenshot
+    ? `<a class="preview" href="${project.screenshot}" target="_blank" rel="noopener">
+         <img src="${project.screenshot}" alt="${project.alt}" loading="lazy">
+         <span class="zoom">${icon("diagonal")}<span class="visually-hidden">Open screenshot in a new tab</span></span>
+       </a>`
+    : `<img class="preview" src="images/projects/${project.artwork}.svg" alt="" loading="lazy">`;
+  const links = (isPublic ? project.links : []).map(link =>
+    `<a href="${link.url}" aria-label="${project.title} ${link.label}">${link.label} ${icon("diagonal")}</a>`
+  ).join("");
+  return `<article class="project-card${isPublic ? " public-project" : ""}">
+    ${media}
+    <div class="project-body">
+      <p class="status">${isPublic ? "Public" : "Private"} · ${project.status}</p>
+      <h3>${project.title}</h3>
+      <p>${project.description}</p>
+      ${renderTagList(project.stack)}
+      ${links ? `<div class="project-links">${links}</div>` : ""}
+      <details>
+        <summary>My contributions<span class="visually-hidden"> · ${project.title}</span></summary>
+        ${project.features.map(feature => `<p>${feature}</p>`).join("")}
+      </details>
     </div>
-  `;
-}
-
-function showWelcome() {
-  mainContent.innerHTML = `
-    <section class="hero-panel">
-      <div class="welcome">
-        <img src="images/TeyTang.png" alt="Portrait of ${portfolioData.site.name}" class="avatar">
-        <p class="eyebrow">${portfolioData.site.heroEyebrow}</p>
-        <h2>${portfolioData.site.roleStatement}</h2>
-        <p class="hero-copy">${portfolioData.site.heroIntro}</p>
-        <div class="hero-actions">
-          <button type="button" class="action-button" onclick="showSection('projects')">View Projects</button>
-          <button type="button" class="action-button secondary" onclick="showSection('experience')">View Experience</button>
-          <button type="button" class="action-button secondary" onclick="downloadResumePDF()">Download Resume PDF</button>
-        </div>
-        <div class="hero-downloads">
-          <button type="button" class="text-download" onclick="downloadResumeText()">Download Resume TXT</button>
-        </div>
-        ${renderSocialLinks()}
-      </div>
-      <div class="hero-highlights">
-        ${portfolioData.heroHighlights
-          .map(
-            (highlight) => `
-              <article class="highlight-card">
-                <h3>${highlight.title}</h3>
-                <p>${highlight.detail}</p>
-              </article>
-            `
-          )
-          .join("")}
-      </div>
-    </section>
-  `;
-}
-
-function showAboutMe() {
-  mainContent.innerHTML = `
-    <div class="welcome welcome-compact">
-      <img src="images/TeyTang.png" alt="Portrait of ${portfolioData.site.name}" class="avatar">
-      <p class="eyebrow">${portfolioData.site.aboutEyebrow}</p>
-      <h2>${portfolioData.site.aboutHeading}</h2>
-      <p class="hero-copy">${portfolioData.site.aboutIntro}</p>
-      ${renderSocialLinks()}
-    </div>
-    <section class="about-section card">
-      ${portfolioData.about.map((paragraph) => `<p>${paragraph}</p>`).join("")}
-    </section>
-  `;
-}
-
-function renderSkills() {
-  mainContent.innerHTML = `
-    ${renderSectionHeader("Skills", portfolioData.sectionCopy.skillsIntro)}
-    <div class="skill-grid">
-      ${portfolioData.skills
-        .map(
-          (category) => `
-            <article class="card skill-card">
-              <h3>${category.title}</h3>
-              <ul class="skill-list">
-                ${category.items.map((item) => `<li>${item}</li>`).join("")}
-              </ul>
-            </article>
-          `
-        )
-        .join("")}
-    </div>
-  `;
+  </article>`;
 }
 
 function renderProjects() {
-  mainContent.innerHTML = `
-    ${renderSectionHeader("Projects", portfolioData.sectionCopy.projectsIntro)}
-    <div class="project-grid">
-      ${portfolioData.projects
-        .map(
-          (project) => `
-            <article class="card project-card">
-              <div>
-                <h3>${project.title}</h3>
-                <p>${project.description}</p>
-              </div>
-              <div class="project-block">
-                <h4>Tech Stack</h4>
-                ${renderTagList(project.stack)}
-              </div>
-              <div class="project-block">
-                <h4>Links</h4>
-                ${renderProjectLinks(project.links)}
-              </div>
-              <div class="project-block">
-                <h4>Key Features / Challenges Solved</h4>
-                <ul class="feature-list">
-                  ${project.features.map((feature) => `<li>${feature}</li>`).join("")}
-                </ul>
-              </div>
-            </article>
-          `
-        )
-        .join("")}
-    </div>
-  `;
+  const grid = document.querySelector(".project-grid");
+  const filters = document.querySelector(".filters");
+  grid.innerHTML = projects.map(renderProject).join("");
+  const categories = ["All", ...new Set(projects.map(project => project.category))];
+  for (const category of categories) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = category;
+    button.setAttribute("aria-pressed", String(category === "All"));
+    button.addEventListener("click", () => {
+      for (const filter of filters.children) filter.setAttribute("aria-pressed", String(filter === button));
+      projects.forEach((project, index) => {
+        grid.children[index].hidden = category !== "All" && category !== project.category;
+      });
+      const count = grid.querySelectorAll("article:not([hidden])").length;
+      document.getElementById("projectCount").textContent = `${count} projects shown`;
+    });
+    filters.appendChild(button);
+  }
 }
 
 function renderExperience() {
-  mainContent.innerHTML = `
-    ${renderSectionHeader("Experience", portfolioData.sectionCopy.experienceIntro)}
-    ${portfolioData.experience
-      .map(
-        (experience) => `
-          <article class="card">
-            <h3>${experience.title}</h3>
-            <p class="duration">${experience.duration}</p>
-            <ul>
-              ${experience.responsibilities.map((item) => `<li>${item}</li>`).join("")}
-            </ul>
-          </article>
-        `
-      )
-      .join("")}
-  `;
+  document.querySelector(".timeline").innerHTML = experience.map(job => `
+    <article>
+      <p class="duration">${job.duration}</p>
+      <div>
+        <h3>${job.title}</h3>
+        <p class="employer">${job.company} <span>${job.location}</span></p>
+        <ul>${job.responsibilities.map(text => `<li>${text}</li>`).join("")}</ul>
+      </div>
+    </article>`).join("");
+}
+
+function renderSkills() {
+  document.querySelector(".skill-grid").innerHTML = skills.map(group => `
+    <div><h3>${group.title}</h3><p>${group.items.join(" · ")}</p></div>`).join("");
 }
 
 function renderEducation() {
-  mainContent.innerHTML = `
-    ${renderSectionHeader("Education", portfolioData.sectionCopy.educationIntro)}
-    <div class="content-grid">
-      ${portfolioData.education
-        .map(
-          (education) => `
-            <article class="card">
-              <h3>${education.school}</h3>
-              <p class="degree">${education.degree}</p>
-              <p class="duration">${education.duration}</p>
-            </article>
-          `
-        )
-        .join("")}
-    </div>
-  `;
+  document.querySelector(".education-list").innerHTML = education.map(item => `
+    <article>
+      <p class="duration">${item.duration}</p>
+      <div><h3>${item.degree}</h3><p>${item.school}${item.note ? ` · ${item.note}` : ""}</p></div>
+    </article>`).join("");
 }
 
-const sectionRenderers = {
-  about: showAboutMe,
-  skills: renderSkills,
-  projects: renderProjects,
-  experience: renderExperience,
-  education: renderEducation
-};
-
-function showSection(section) {
-  hideMenu();
-
-  if (sectionRenderers[section]) {
-    sectionRenderers[section]();
-  }
-}
-
-function showCertSection() {
-  hideMenu();
-
-  mainContent.innerHTML = `
-    <div class="welcome welcome-compact">
-      <img src="images/TeyTang.png" alt="Portrait of ${portfolioData.site.name}" class="avatar">
-      <p class="eyebrow">${portfolioData.sectionCopy.certificationsEyebrow}</p>
-      <h2>${portfolioData.sectionCopy.certificationsHeading}</h2>
-      <p class="hero-copy">${portfolioData.sectionCopy.certificationsIntro}</p>
-    </div>
-    <section class="card">
-      <label for="certSelect">Select a certification/diploma:</label>
-      <select id="certSelect" onchange="loadCert(this.value)">
-        <option value="">--Choose a certification/diploma--</option>
-      </select>
-      <div id="certViewer"></div>
-    </section>
-  `;
-
-  const select = document.getElementById("certSelect");
-  select.classList.add("fade-in");
-  loadCertList(select);
-}
-
-function showGallery() {
-  hideMenu();
-  currentIndex = 0;
-
-  if (!galleryImages.length) {
-    mainContent.innerHTML = `
-      ${renderSectionHeader("Gallery", portfolioData.sectionCopy.galleryIntro)}
-      <section class="card">
-        <p>No gallery images are listed in portfolio-data.js yet.</p>
-      </section>
-    `;
-    return;
-  }
-
-  mainContent.innerHTML = `
-    ${renderSectionHeader("Gallery", portfolioData.sectionCopy.galleryIntro)}
-    <section class="gallery">
-      <button type="button" onclick="prevImage()" aria-label="Previous gallery image">←</button>
-      <img id="galleryImage" src="${galleryImages[currentIndex]}" alt="Gallery image 1">
-      <button type="button" onclick="nextImage()" aria-label="Next gallery image">→</button>
-    </section>
-  `;
-
-  addSwipeListeners();
-}
-
-function addSwipeListeners() {
-  const img = document.getElementById("galleryImage");
-
-  if (!img) {
-    return;
-  }
-
-  let startX = 0;
-
-  img.addEventListener("touchstart", (event) => {
-    startX = event.touches[0].clientX;
-  });
-
-  img.addEventListener("touchend", (event) => {
-    const endX = event.changedTouches[0].clientX;
-    const difference = endX - startX;
-
-    if (Math.abs(difference) > 50) {
-      if (difference > 0) {
-        prevImage();
-      } else {
-        nextImage();
-      }
-    }
-  });
-}
-
-function updateGalleryImage() {
-  const galleryImage = document.getElementById("galleryImage");
-
-  if (galleryImage) {
-    galleryImage.src = galleryImages[currentIndex];
-    galleryImage.alt = `Gallery image ${currentIndex + 1}`;
-  }
-}
-
-function nextImage() {
-  currentIndex = (currentIndex + 1) % galleryImages.length;
-  updateGalleryImage();
-}
-
-function prevImage() {
-  currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
-  updateGalleryImage();
-}
-
-function loadCertList(select) {
-  fetch("certs.json")
-    .then((response) => response.json())
-    .then((data) => {
-      const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
-      certs = data.sort((first, second) => byName.compare(first.name, second.name));
-
-      const groups = new Map();
-      for (const [category, label] of Object.entries(portfolioData.certifications.categories)) {
-        const group = document.createElement("optgroup");
-        group.label = label;
-        groups.set(category, group);
-        select.appendChild(group);
-      }
-
-      certs.forEach((cert) => {
-        const group = groups.get(cert.category) || select;
-        group.appendChild(new Option(cert.name, cert.id));
-      });
-
-      const defaultCertId = portfolioData.certifications.defaultId || "";
-      const defaultCert = certs.find((cert) => cert.id === defaultCertId);
-
-      if (defaultCert) {
-        select.value = defaultCert.id;
-        loadCert(defaultCert.id);
-      }
-    })
-    .catch((error) => console.error("Error loading certifications:", error));
-}
-
-function loadCert(id) {
-  const cert = certs.find((item) => item.id === id);
-  const certViewer = document.getElementById("certViewer");
-
-  if (!certViewer) {
-    return;
-  }
-
-  if (cert) {
-    const heading = document.createElement("h3");
-    heading.textContent = cert.name;
-
-    const frame = document.createElement("iframe");
-    frame.title = cert.name;
-    frame.src = cert.file.split("/").map(encodeURIComponent).join("/");
-
-    const link = document.createElement("a");
-    link.className = "text-download";
-    link.href = frame.src;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Open PDF in a new tab";
-
-    certViewer.replaceChildren(heading, frame, link);
-  } else {
-    certViewer.innerHTML = "<p>Please select a certificate.</p>";
-  }
-}
-
-function buildResumeText() {
-  const lines = [];
-  const resumeProjects = getResumeProjects();
-  const projectFeatureLimit = portfolioData.resume.projectFeatureLimit || 2;
-
-  lines.push(portfolioData.resume.title || portfolioData.site.name);
-  lines.push(portfolioData.resume.role || portfolioData.site.roleStatement);
-
-  const contactItems = getResumeContactItems();
-  if (contactItems.length) {
-    lines.push(contactItems.join(" | "));
-  }
-
-  lines.push("");
-  lines.push("SUMMARY");
-  lines.push(portfolioData.resume.summary);
-  lines.push("");
-  lines.push("SKILLS");
-
-  portfolioData.skills.forEach((category) => {
-    lines.push(`${category.title}: ${category.items.join(", ")}`);
-  });
-
-  lines.push("");
-  lines.push("EXPERIENCE");
-
-  portfolioData.experience.forEach((experience) => {
-    lines.push(`${experience.title} | ${experience.duration}`);
-    experience.responsibilities.forEach((item) => {
-      lines.push(`- ${item}`);
-    });
-    lines.push("");
-  });
-
-  lines.push("PROJECTS");
-
-  resumeProjects.forEach((project) => {
-    lines.push(`${project.title}`);
-    lines.push(project.description);
-    lines.push(`Tech Stack: ${project.stack.join(", ")}`);
-    project.features.slice(0, projectFeatureLimit).forEach((feature) => {
-      lines.push(`- ${feature}`);
-    });
-    const liveLink = project.links.find((link) => link.label.toLowerCase().includes("live") && link.url);
-    const repoLink = project.links.find((link) => link.label.toLowerCase().includes("github") && link.url);
-    if (repoLink) {
-      lines.push(`Repo: ${repoLink.url}`);
-    }
-    if (liveLink) {
-      lines.push(`Live: ${liveLink.url}`);
-    }
-    lines.push("");
-  });
-
-  lines.push("EDUCATION");
-
-  portfolioData.education.forEach((education) => {
-    lines.push(`${education.school} | ${education.duration}`);
-    lines.push(`${education.degree}`);
-    lines.push("");
-  });
-
-  return lines.join("\n").trim();
-}
-
-function downloadBlob(content, fileName, mimeType) {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
+function pdfLink(cert) {
   const link = document.createElement("a");
-
-  link.href = url;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  link.href = cert.file.split("/").map(encodeURIComponent).join("/");
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Open PDF";
+  link.setAttribute("aria-label", `Open PDF for ${cert.name} in a new tab`);
+  link.insertAdjacentHTML("beforeend", icon("diagonal"));
+  return link;
 }
 
-function downloadResumeText() {
-  hideMenu();
-  const fileName = portfolioData.contact.resumeTextFileName || "resume.txt";
-  downloadBlob(buildResumeText(), fileName, "text/plain;charset=utf-8");
+function loadCert(cert) {
+  certViewer.replaceChildren();
+  if (!cert) return;
+  const link = pdfLink(cert);
+  const heading = document.createElement("h3");
+  heading.textContent = cert.name;
+  const issuer = document.createElement("p");
+  issuer.textContent = cert.issuer;
+  const frame = document.createElement("iframe");
+  frame.title = cert.name;
+  frame.src = link.href;
+  certViewer.append(heading, issuer, link, frame);
 }
 
-function downloadResumePDF() {
-  hideMenu();
-
-  const { jsPDF } = window.jspdf || {};
-  if (!jsPDF) {
-    console.warn("jsPDF did not load. Falling back to the text resume download.");
-    downloadResumeText();
-    return;
-  }
-
-  const doc = new jsPDF({ unit: "pt", format: "letter" });
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const margin = 48;
-  const maxWidth = pageWidth - (margin * 2);
-  const textColor = [23, 50, 48];
-  const accentColor = [32, 151, 131];
-  const mutedColor = [91, 112, 107];
-  const resumeProjects = getResumeProjects();
-  const projectFeatureLimit = portfolioData.resume.projectFeatureLimit || 2;
-  let y = margin;
-
-  function ensureSpace(heightNeeded) {
-    if (y + heightNeeded > pageHeight - margin) {
-      doc.addPage();
-      y = margin;
+async function loadCertList() {
+  document.getElementById("program").textContent = certifications.program;
+  document.getElementById("programLink").href = certifications.programUrl;
+  try {
+    const response = await fetch("certs.json");
+    if (!response.ok) throw new Error("Unable to retrieve credentials");
+    const certs = await response.json();
+    const byName = new Intl.Collator("en", {numeric: true, sensitivity: "base"});
+    certs.sort((a, b) => byName.compare(a.name, b.name));
+    const groups = new Map();
+    for (const [category, label] of Object.entries(certifications.categories)) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      groups.set(category, group);
+      select.appendChild(group);
     }
-  }
-
-  function addWrappedText(text, options = {}) {
-    const fontSize = options.fontSize || 11;
-    const fontStyle = options.fontStyle || "normal";
-    const color = options.color || textColor;
-    const lineHeight = options.lineHeight || (fontSize * 1.35);
-    const after = options.after || 8;
-    const indent = options.indent || 0;
-    const lines = doc.splitTextToSize(text, maxWidth - indent);
-
-    ensureSpace((lines.length * lineHeight) + after);
-    doc.setFont("helvetica", fontStyle);
-    doc.setFontSize(fontSize);
-    doc.setTextColor(...color);
-    doc.text(lines, margin + indent, y);
-    y += (lines.length * lineHeight) + after;
-  }
-
-  function addSectionHeading(title) {
-    ensureSpace(36);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(13);
-    doc.setTextColor(...textColor);
-    doc.text(title.toUpperCase(), margin, y);
-    y += 10;
-    doc.setDrawColor(...accentColor);
-    doc.setLineWidth(1);
-    doc.line(margin, y, pageWidth - margin, y);
-    y += 16;
-  }
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(24);
-  doc.setTextColor(...textColor);
-  doc.text(portfolioData.resume.title || portfolioData.site.name, margin, y);
-  y += 26;
-
-  addWrappedText(portfolioData.resume.role || portfolioData.site.roleStatement, {
-    fontSize: 13,
-    fontStyle: "bold",
-    color: accentColor,
-    after: 10
-  });
-
-  const contactItems = getResumeContactItems();
-  if (contactItems.length) {
-    addWrappedText(contactItems.join(" | "), {
-      fontSize: 10,
-      color: mutedColor,
-      after: 16
-    });
-  }
-
-  addSectionHeading("Summary");
-  addWrappedText(portfolioData.resume.summary, { after: 14 });
-
-  addSectionHeading("Skills");
-  portfolioData.skills.forEach((category) => {
-    addWrappedText(`${category.title}: ${category.items.join(", ")}`, {
-      fontSize: 10.5,
-      after: 6
-    });
-  });
-
-  y += 6;
-  addSectionHeading("Experience");
-  portfolioData.experience.forEach((experience) => {
-    addWrappedText(experience.title, {
-      fontSize: 12,
-      fontStyle: "bold",
-      after: 2
-    });
-    addWrappedText(experience.duration, {
-      fontSize: 10,
-      color: mutedColor,
-      after: 6
-    });
-    experience.responsibilities.forEach((item) => {
-      addWrappedText(`- ${item}`, {
-        indent: 10,
-        after: 4
-      });
-    });
-    y += 6;
-  });
-
-  addSectionHeading("Projects");
-  resumeProjects.forEach((project) => {
-    addWrappedText(project.title, {
-      fontSize: 12,
-      fontStyle: "bold",
-      after: 3
-    });
-    addWrappedText(project.description, { after: 4 });
-    addWrappedText(`Tech Stack: ${project.stack.join(", ")}`, {
-      fontSize: 10,
-      color: mutedColor,
-      after: 5
-    });
-    project.features.slice(0, projectFeatureLimit).forEach((feature) => {
-      addWrappedText(`- ${feature}`, {
-        indent: 10,
-        after: 4
-      });
-    });
-    const repoLink = project.links.find((link) => link.label.toLowerCase().includes("github") && link.url);
-    const liveLink = project.links.find((link) => link.label.toLowerCase().includes("live") && link.url);
-
-    if (repoLink) {
-      addWrappedText(`Repo: ${repoLink.url}`, {
-        fontSize: 10,
-        color: mutedColor,
-        after: 4
-      });
+    for (const cert of certs) {
+      const group = groups.get(cert.category) || select;
+      group.appendChild(new Option(cert.name, cert.id));
     }
-
-    if (liveLink) {
-      addWrappedText(`Live: ${liveLink.url}`, {
-        fontSize: 10,
-        color: mutedColor,
-        after: 4
-      });
+    const highlights = ["sqlcert", "intro-csharp", "foundations-full-stack", "tcfafdc", "etsd", "aet"];
+    for (const id of highlights) {
+      const cert = certs.find(item => item.id === id);
+      if (!cert) continue;
+      const row = document.createElement("article");
+      const title = document.createElement("h3");
+      const issuer = document.createElement("p");
+      title.textContent = cert.name;
+      issuer.textContent = cert.issuer;
+      row.append(title, issuer, pdfLink(cert));
+      document.querySelector(".credential-list").appendChild(row);
     }
-
-    y += 6;
-  });
-
-  addSectionHeading("Education");
-  portfolioData.education.forEach((education) => {
-    addWrappedText(education.school, {
-      fontSize: 12,
-      fontStyle: "bold",
-      after: 2
-    });
-    addWrappedText(`${education.degree} | ${education.duration}`, {
-      fontSize: 10.5,
-      color: mutedColor,
-      after: 8
-    });
-  });
-
-  doc.save(portfolioData.contact.resumeFileName || "resume.pdf");
+    select.disabled = false;
+    certStatus.textContent = `${certs.length} records. Select one to preview its PDF.`;
+    select.addEventListener("change", () => loadCert(certs.find(cert => cert.id === select.value)));
+  } catch {
+    certStatus.textContent = "Credentials could not load. Refresh the page to try again.";
+  }
 }
 
-showWelcome();
+document.getElementById("intro").textContent = intro;
+document.getElementById("about").textContent = about;
+document.getElementById("location").textContent = contact.location;
+document.querySelectorAll("[data-icon]").forEach(span => span.outerHTML = icon(span.dataset.icon));
+document.querySelectorAll(".social-links").forEach(element => element.innerHTML = renderSocialLinks());
+renderProjects();
+renderExperience();
+renderSkills();
+renderEducation();
+loadCertList();

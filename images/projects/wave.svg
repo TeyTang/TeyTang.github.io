@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 208" fill="none">
+  <defs>
+    <linearGradient id="line">
+      <stop stop-color="#65dbe4"/><stop offset=".4" stop-color="#afa2ff"/><stop offset=".65" stop-color="#f19bea"/><stop offset="1" stop-color="#8c85ff"/>
+    </linearGradient>
+    <path id="wave" d="M-15 114C57 114 61 65 115 95S207 209 255 88 331 33 363 85 401 126 455 111"/>
+    <g id="sweep" stroke="url(#line)" stroke-width="1.25">
+      <use href="#wave"/><use href="#wave" transform="translate(0 8) scale(1 .927)"/>
+      <use href="#wave" transform="translate(0 16) scale(1 .854)"/><use href="#wave" transform="translate(0 24) scale(1 .781)"/>
+      <use href="#wave" transform="translate(0 32) scale(1 .708)"/><use href="#wave" transform="translate(0 40) scale(1 .635)"/>
+      <use href="#wave" transform="translate(0 48) scale(1 .562)"/><use href="#wave" transform="translate(0 56) scale(1 .489)"/>
+      <use href="#wave" transform="translate(0 64) scale(1 .416)"/>
+    </g>
+  </defs>
+  <rect width="440" height="208" fill="#201c46"/>
+  <use href="#sweep"/><use href="#sweep" transform="translate(0 210) scale(1 -1)" opacity=".78"/>
+  <use href="#sweep" transform="translate(440 21) scale(-1 .75)" opacity=".57"/>
+  <path fill="white" d="M123 36Q125 51 137 52Q125 54 123 69Q121 54 109 52Q121 51 123 36M144 26Q145 34 152 35Q145 36 144 44Q143 36 136 35Q143 34 144 26"/>
+</svg>

@@ -3,38 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tey Tang | Software Developer Portfolio</title>
-  <meta id="pageDescription" name="description" content="Software developer portfolio for Tey Tang featuring web, mobile, automation, certifications, and technical project work.">
+  <title>Tey Tang | Software Developer in Greensboro, NC</title>
+  <meta name="description" content="Tey Tang is a software developer and computer science graduate in Greensboro, North Carolina. Explore projects in Flutter, Python, web development, and automation.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="portfolio-data.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <div id="app">
-    <header>
-      <button id="menuToggle" type="button" aria-label="Toggle navigation menu">☰</button>
-      <h1 id="siteTitle">Tey Tang</h1>
-    </header>
+<body id="top">
+  <a href="#mainContent" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap header-row">
+      <a href="#top" class="brand" aria-label="Tey Tang, home">
+        <img src="images/mark.svg" width="36" height="36" alt="">Tey Tang
+      </a>
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="sideMenu" aria-label="Navigation menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav id="sideMenu" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a class="contact-link" href="#contact">Contact <span data-icon="diagonal"></span></a>
+      </nav>
+    </div>
+  </header>
 
-    <nav id="sideMenu" class="hidden">
-      <ul>
-        <li><button type="button" class="menu-link" onclick="showSection('about')">About Me</button></li>
-        <li><button type="button" class="menu-link" onclick="showSection('skills')">Skills</button></li>
-        <li><button type="button" class="menu-link" onclick="showSection('projects')">Projects</button></li>
-        <li><button type="button" class="menu-link" onclick="showSection('experience')">Experience</button></li>
-        <li><button type="button" class="menu-link" onclick="downloadResumePDF()">Download Resume PDF</button></li>
-        <li><button type="button" class="menu-link" onclick="showSection('education')">Education</button></li>
-        <li><button type="button" class="menu-link" onclick="showCertSection()">Certifications</button></li>
-        <li><button type="button" class="menu-link" onclick="showGallery()">Gallery</button></li>
-      </ul>
-    </nav>
+  <main id="mainContent" tabindex="-1">
+    <section class="hero-panel" aria-labelledby="name">
+      <div class="wrap welcome">
+        <div class="hero-copy">
+          <p class="location"><span data-icon="pin"></span><span id="location"></span></p>
+          <h1 id="name">Tey Tang<span aria-hidden="true">.</span></h1>
+          <p class="role">Software Developer</p>
+          <p id="intro"></p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">View projects <span data-icon="down"></span></a>
+            <div class="social-links"></div>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="headshot">
+            <img class="avatar" src="images/TeyTang.png" alt="Tey Tang" width="800" height="800" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <main id="mainContent" aria-live="polite">
-      <!-- Main content will be rendered here -->
-    </main>
-  </div>
+    <section id="projects" aria-labelledby="projectTitle">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="projectTitle">Selected projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div class="project-grid"></div>
+        <p class="visually-hidden" role="status" id="projectCount"></p>
+        <details class="earlier">
+          <summary>Other private independent projects</summary>
+          <p><strong>C# library manager.</strong> I built a .NET console app to search a catalog, check books in and out, and enforce borrowing limits.</p>
+          <p><strong>Mobile games and hardware.</strong> I released games as Mobile Games by Tey and worked on Arduino prototypes. I keep the source code private.</p>
+        </details>
+      </div>
+    </section>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="portfolio-data.js"></script>
-  <script src="script.js"></script>
+    <section id="experience" class="tint" aria-labelledby="workTitle">
+      <div class="wrap">
+        <h2 id="workTitle">Professional experience</h2>
+        <div class="timeline"></div>
+      </div>
+    </section>
+    <section id="skills" aria-labelledby="skillTitle">
+      <div class="wrap">
+        <h2 id="skillTitle">Technical skills</h2>
+        <div class="skill-grid"></div>
+      </div>
+    </section>
+    <section id="education" class="tint" aria-labelledby="educationTitle">
+      <div class="wrap">
+        <h2 id="educationTitle">Education</h2>
+        <div class="education-list"></div>
+      </div>
+    </section>
+    <section id="certifications" aria-labelledby="certTitle">
+      <div class="wrap">
+        <h2 id="certTitle">Certifications and training</h2>
+        <div class="study">
+          <div>
+            <p class="status">In progress</p>
+            <h3 id="program"></h3>
+            <p>Microsoft via Coursera</p>
+          </div>
+          <a id="programLink">View program <span data-icon="diagonal"></span></a>
+        </div>
+        <div class="credential-list"></div>
+        <div class="certificate-picker">
+          <label for="certSelect">Browse all completed courses and credentials</label>
+          <select id="certSelect" disabled aria-describedby="certStatus">
+            <option value="">Choose a credential</option>
+          </select>
+          <p id="certStatus" role="status">Loading credentials…</p>
+          <div id="certViewer"></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-row">
+        <div>
+          <h2 id="contactTitle">Get in touch</h2>
+          <p id="about"></p>
+          <p>Message me on LinkedIn or explore my public work on GitHub.</p>
+        </div>
+        <div class="social-links"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Tey Tang · Greensboro, NC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

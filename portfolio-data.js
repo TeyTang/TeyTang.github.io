@@ -1,271 +1,177 @@
-// Edit this file to update the portfolio site content and resume downloads in one place.
+// Only public portfolio content belongs here. Keep draft résumés outside the site.
 window.PORTFOLIO_DATA = {
-  site: {
-    name: "Tey Tang",
-    pageTitle: "Tey Tang | Software Developer Portfolio",
-    pageDescription:
-      "Software developer portfolio for Tey Tang featuring web, mobile, automation, certifications, and technical project work.",
-    heroEyebrow: "Software Developer Portfolio",
-    roleStatement:
-      "Software Developer focused on web apps, mobile apps, automation, and technical problem-solving.",
-    heroIntro:
-      "Computer Science graduate with hands-on experience in Flutter app development, technical troubleshooting, and building practical solutions across software and hardware environments.",
-    aboutEyebrow: "About Me",
-    aboutHeading: "Developer with a builder mindset and a strong technical foundation.",
-    aboutIntro:
-      "I enjoy working on software that solves practical problems, especially when it involves learning new systems and making complex things easier to use."
-  },
   contact: {
+    location: "Greensboro, North Carolina",
     linkedin: "https://www.linkedin.com/in/tey-tang-120a26176",
     github: "https://github.com/TeyTang",
     portfolio: "https://teytang.github.io/",
-    email: "",
-    phone: "",
-    location: "",
-    resumeFileName: "Tey-Tang-Resume.pdf",
-    resumeTextFileName: "Tey-Tang-Resume.txt"
+    publicResumeUrl: "Tey-Tang-Resume-Public.pdf"
   },
-  resume: {
-    title: "Tey Tang",
-    role: "Software Developer",
-    summary:
-      "Software developer with experience in Flutter mobile development, API integration, web technologies, automation, and technical troubleshooting across software and hardware environments.",
-    projectTitles: [
-      "Personal Portfolio Website",
-      "Flutter Mobile App Work",
-      "Arduino / CNC / Technical Automation Projects"
-    ],
-    projectFeatureLimit: 2
-  },
-  sectionCopy: {
-    skillsIntro:
-      "Current skills grouped into cleaner categories while keeping the original breadth across software, tools, and technical systems.",
-    projectsIntro:
-      "Selected work and representative project areas across web, mobile, and technical automation. Public links are included where they are available.",
-    experienceIntro:
-      "Software-related work is emphasized here without overstating scope, with stronger wording around Flutter development, API work, and technical collaboration.",
-    educationIntro:
-      "Academic background supporting software development and technical problem-solving.",
-    certificationsEyebrow: "Certifications",
-    certificationsHeading: "Technical certifications, coursework, and trade training.",
-    certificationsIntro:
-      "Choose a certification or diploma from the list to review it directly on the site.",
-    galleryIntro:
-      "A quick look at hands-on work, projects, and technical interests outside the written sections."
-  },
-  heroHighlights: [
-    {
-      title: "Mobile App Development",
-      detail:
-        "Built Flutter applications, integrated APIs, and collaborated with backend teams on delivery and debugging."
-    },
-    {
-      title: "Technical Systems",
-      detail:
-        "Background in Arduino, CNC programming, electrical troubleshooting, and real-world automation workflows."
-    },
-    {
-      title: "Portfolio Focus",
-      detail:
-        "Combining software development with practical problem-solving across web, mobile, and technical production environments."
-    }
-  ],
-  about: [
-    "I am a first-generation Montagnard American with a lifelong curiosity about how systems work, from electronics and vehicles to computers and software.",
-    "That curiosity led me to study Computer Science and build a career around learning quickly, solving technical problems, and turning ideas into working products.",
-    "My experience spans Flutter mobile development, web technologies, backend API collaboration, CNC and automation work, and hands-on troubleshooting in production environments.",
-    "I also created and shared game projects through Mobile Games by Tey. While some older releases are no longer live, game development, mobile apps, and technical experimentation remain a core part of how I learn and build."
-  ],
-  skills: [
-    {
-      title: "Languages",
-      items: ["Swift", "Dart", "Python", "Java", "C", "C++", "MATLAB", "Assembly", "PHP", "JavaScript", "Visual Basic", "LaTeX"]
-    },
-    {
-      title: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "Responsive web UI", "Single-page interface development"]
-    },
-    {
-      title: "Mobile Development",
-      items: ["Flutter", "Xcode", "Android Studio", "Mobile UI development", "2D & 3D game development", "Animations", "Sound effects"]
-    },
-    {
-      title: "Backend / Databases",
-      items: ["PHP", "MySQL", "SQL", "REST API integration", "State management", "Data structures"]
-    },
-    {
-      title: "Tools",
-      items: ["GitHub", "XAMPP", "Visual Studio", "CNC programming", "Computer repairs"]
-    },
-    {
-      title: "Technical Systems",
-      items: [
-        "Arduino",
-        "Basic robotics",
-        "Electrical troubleshooting",
-        "HVAC for residential and commercial systems",
-        "Networking basics",
-        "Mechanic work",
-        "Classic car restoration"
-      ]
-    }
-  ],
+  intro: "I'm a software developer and Computer Science graduate with professional experience in mobile application development, REST API integration, and industrial software. I build responsive web applications, Python backend services, and AI-powered software. Currently working at Toyota Battery Manufacturing North Carolina, I combine software engineering skills with firsthand manufacturing and automation experience.",
+  about: "I started out taking apart electronics and working on cars. Today I’m especially interested in building software that helps people spot a problem, understand what changed, and decide what to do next.",
   projects: [
     {
+      title: "Personal portfolio",
+      visibility: "public",
+      category: "Web & mobile",
+      status: "GitHub Pages",
+      description: "A responsive portfolio that brings my software projects, manufacturing experience, and technical credentials together.",
+      stack: ["HTML", "CSS", "JavaScript", "JSON", "GitHub Pages"],
+      screenshot: "images/projects/portfolio.png",
+      alt: "Local preview of Tey Tang’s portfolio homepage",
+      links: [
+        { label: "Live site", url: "https://teytang.github.io/" },
+        { label: "GitHub", url: "https://github.com/TeyTang/TeyTang.github.io" }
+      ],
+      features: [
+        "I separated the portfolio content from the rendering code so I can update projects and experience in one place.",
+        "I built keyboard navigation, project filters, and a grouped credential viewer that loads a PDF only when someone selects it."
+      ]
+    },
+    {
       title: "Pine Ridge Hardware",
-      description:
-        "A responsive storefront demo where homeowners and contractors can browse tools, compare prices, and save a shopping cart between visits.",
-      stack: ["HTML", "CSS Grid", "JavaScript", "localStorage", "GitHub Pages"],
+      visibility: "public",
+      category: "Web & mobile",
+      status: "Live front-end demo",
+      description: "A responsive hardware storefront where shoppers can find tools, compare prices, and save a cart between visits.",
+      stack: ["JavaScript", "HTML", "CSS Grid", "localStorage", "GitHub Pages"],
+      screenshot: "images/projects/pine-ridge.png",
+      alt: "Pine Ridge Hardware homepage with the product catalog and shopping cart",
       links: [
-        { label: "GitHub Repo", url: "https://github.com/TeyTang/pine-ridge-hardware", fallback: "Repository unavailable" },
-        { label: "Live Demo", url: "https://teytang.github.io/pine-ridge-hardware/", fallback: "Demo unavailable" }
+        { label: "Live demo", url: "https://teytang.github.io/pine-ridge-hardware/" },
+        { label: "GitHub", url: "https://github.com/TeyTang/pine-ridge-hardware" }
       ],
       features: [
-        "Combined live search, category filters, and sorting by price or name in one catalog.",
-        "Made result counts and cart updates available to screen readers.",
-        "Recalculated totals as shoppers changed quantities or removed items, and restored saved carts on return visits."
+        "I built a responsive grid that renders product cards from JavaScript data. Live search, category filters, and sorting by name or price update the results as shoppers browse.",
+        "I built an interactive cart with quantity controls, item removal, and automatic subtotals and totals. I used localStorage to restore the cart across visits and GitHub Pages to host the front-end demo."
       ]
     },
     {
-      title: "Personal Portfolio Website",
-      description:
-        "A responsive GitHub Pages portfolio designed to present software experience, certifications, technical background, and selected project work in a clear developer-focused format.",
-      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-      links: [
-        { label: "GitHub Repo", url: "https://github.com/TeyTang/TeyTang.github.io", fallback: "Repository unavailable" },
-        { label: "Live Demo", url: "https://teytang.github.io/", fallback: "Demo unavailable" }
-      ],
+      title: "AI Mate",
+      category: "AI & data",
+      status: "Independent desktop app",
+      description: "A desktop app for chatting with local models and creating narrated, captioned videos from AI-generated images.",
+      stack: ["Flutter", "Python", "FastAPI", "ComfyUI", "Kokoro", "FFmpeg"],
+      artwork: "wave",
       features: [
-        "Built as a lightweight static site with dynamic section rendering and no framework dependency.",
-        "Preserved the certification viewer and swipe-enabled gallery while improving maintainability.",
-        "Refactored portfolio content into clearer data objects so future updates are lower-risk."
+        "I connected Flutter to a Python FastAPI backend, integrated Ollama for local chat, and stored profiles and conversation history in SQLite.",
+        "I automated image generation with ComfyUI, local text-to-speech narration with Kokoro, and video processing with FFmpeg. I generated MP4 videos with narration and captions and added project management and playback controls."
       ]
     },
     {
-      title: "Mobile Games by Tey",
-      description:
-        "Independent mobile game projects and prototypes focused on gameplay experimentation, creative iteration, and learning through hands-on release work.",
-      stack: ["Mobile game prototyping", "Gameplay design", "Animation", "Sound integration", "App release workflows"],
-      links: [
-        { label: "GitHub Repo", url: "", fallback: "Repositories are not currently public" },
-        { label: "Live Demo", url: "", fallback: "Legacy store releases are currently inactive" }
-      ],
+      title: "AI-managed trading system",
+      category: "AI & data",
+      status: "Independent software project",
+      description: "A Python application that processes stock and cryptocurrency data, runs automated trading strategies, and monitors activity.",
+      stack: ["Python", "Financial APIs", "AI-assisted analysis"],
+      artwork: "data",
       features: [
-        "Built and iterated on mobile game concepts with attention to player flow, polish, and presentation.",
-        "Worked through the challenges of asset integration, animation, and sound in mobile experiences.",
-        "Used independent project work to strengthen product thinking, iteration speed, and creative problem-solving."
+        "I integrated financial APIs, processed market data, and implemented automated trading strategies with risk controls.",
+        "I built a dashboard for monitoring the application, logged events, and integrated AI-assisted analysis."
       ]
     },
     {
-      title: "Flutter Mobile App Work",
-      description:
-        "Professional mobile app development experience delivering Flutter features, API integrations, and production fixes in collaboration with backend teams.",
-      stack: ["Flutter", "Dart", "REST APIs", "App state management", "Backend collaboration"],
-      links: [
-        { label: "GitHub Repo", url: "", fallback: "Client work is not publicly available" },
-        { label: "Live Demo", url: "", fallback: "Production apps were maintained as private work" }
-      ],
+      title: "Flutter prediction game",
+      category: "Web & mobile",
+      status: "Independent local prototype",
+      description: "Players answer a daily question, predict the majority response, then see how their guess compares with the crowd.",
+      stack: ["Dart", "Flutter", "Riverpod", "Firebase"],
+      artwork: "poll",
       features: [
-        "Implemented app features and UI updates in Flutter across multiple screens and user flows.",
-        "Integrated APIs, worked through technical issues with backend teams, and improved data handling reliability.",
-        "Adjusted state management patterns and resolved bugs to support smoother app performance."
+        "I separated game state from the interface with Riverpod and built shared screens for mobile and web. The default demo uses simulated votes.",
+        "I connected the web prototype to local Firebase Authentication, Firestore, and Functions emulators for anonymous sign-in and vote submission. Live multiplayer is outside the demo."
       ]
     },
     {
-      title: "Arduino / CNC / Technical Automation Projects",
-      description:
-        "Hands-on technical projects spanning Arduino, CNC programming, industrial equipment support, and real-world troubleshooting where software and hardware meet.",
-      stack: ["Arduino", "CNC programming", "Electrical systems", "Basic robotics", "Technical troubleshooting"],
-      links: [
-        { label: "GitHub Repo", url: "", fallback: "Code varies by build and is not packaged as a public repo" },
-        { label: "Live Demo", url: "", fallback: "Projects are physical or on-site implementations" }
-      ],
+      title: "PLC manufacturing capstone",
+      category: "Automation",
+      status: "Independent simulation",
+      description: "An educational conveyor simulation in CODESYS that coordinates motor commands, part detection, and timed processing.",
+      stack: ["CODESYS", "PLC ladder logic"],
+      artwork: "conveyor",
       features: [
-        "Connected software logic and machine behavior in practical production and technical environments.",
-        "Supported troubleshooting across electrical, mechanical, and process-related issues.",
-        "Applied a builder mindset to automation work where reliability and hands-on debugging matter."
+        "I used the end sensor and process state as interlocks for the conveyor motor, then added an on-delay timer and an indicator.",
+        "I implemented and tested batch tracking with rising-edge detection and a part counter. Fault recovery is planned. I built this educational simulation independently, outside Toyota’s production systems."
+      ]
+    },
+    {
+      title: "Raspberry Pi hexapod",
+      category: "Automation",
+      status: "Independent robotics prototype",
+      description: "A Python control system for a six-legged robot that translates desired foot positions into servo movements.",
+      stack: ["Python", "Raspberry Pi 5", "OpenCV"],
+      artwork: "robot",
+      features: [
+        "I implemented inverse kinematics, gait generation, and serial commands for an SSC-32U servo controller.",
+        "I added a camera input and pan-and-tilt tracking, plus tests for leg calculations and servo command formatting."
       ]
     }
   ],
   experience: [
     {
-      title: "Machine Operator - TBMNC",
-      duration: "September 2023 - Present",
+      title: "Expert Machine Operator",
+      company: "Toyota Battery Manufacturing North Carolina (TBMNC)",
+      location: "Liberty, NC",
+      duration: "Sep 2023 – Present",
       responsibilities: [
-        "Train team members on machine workflows, process standards, and production routines.",
-        "Partner with maintenance teams to troubleshoot line issues and support equipment uptime.",
-        "Inspect, charge, and test electric-vehicle batteries while maintaining process accuracy.",
-        "Track battery cell status in PLaPLaGo and communicate issues clearly across the line.",
-        "Lead training sessions and technical communication in fast-paced manufacturing environments."
+        "Operate automated equipment to inspect, charge, and test electric vehicle batteries under documented safety and quality standards.",
+        "Review production data in read-only applications, trace equipment issues with maintenance, and communicate findings to the team.",
+        "Train operators on machine workflows and process standards. Share recurring issues and improvement ideas with the team."
       ]
     },
     {
-      title: "Technician Contractor - ATM Works",
-      duration: "December 2022 - March 2023",
+      title: "Contract Technician",
+      company: "ATM Works",
+      location: "Field service",
+      duration: "Dec 2022 – Mar 2023",
       responsibilities: [
-        "Installed, configured, and programmed Genmega and Hyosung ATM machines at client sites.",
-        "Diagnosed hardware, setup, and service issues in the field across multiple states."
+        "Installed and configured Genmega and Hyosung ATMs at customer sites across multiple states.",
+        "Ran diagnostics and tested electrical components to isolate equipment and setup faults."
       ]
     },
     {
-      title: "App Developer - Axny Group",
-      duration: "September 2021 - September 2022",
+      title: "App Developer",
+      company: "American Exchange Group",
+      location: "Remote",
+      duration: "Sep 2021 – Sep 2022",
       responsibilities: [
-        "Built and maintained Flutter mobile application features in a collaborative development environment.",
-        "Integrated APIs and worked with backend teams to troubleshoot technical issues and improve reliability.",
-        "Refined app state management patterns, resolved bugs, and supported overall app performance."
+        "Built and maintained mobile features in Flutter and Dart, translating design requirements into screens and managing state with BLoC.",
+        "Integrated REST APIs and third-party SDKs, parsed JSON responses, and worked with backend developers to resolve integration issues.",
+        "Debugged and tested fixes with QA, tracked issues through completion, and shared code changes through GitHub."
       ]
     },
     {
-      title: "Technician - Standard Tools and Equipment Co",
-      duration: "February 2020 - September 2021",
+      title: "Technician / Software Developer",
+      company: "Standard Tools and Equipment Co.",
+      location: "Greensboro, NC",
+      duration: "Feb 2020 – Sep 2021",
       responsibilities: [
-        "Wired and assembled air make-up units for paint booth systems using technical specifications and diagrams.",
-        "Developed CNC machine software and programming updates to improve production efficiency."
+        "Developed software to generate CNC code for TRUMPF machines used to cut panels for industrial air make-up units.",
+        "Read schematics and specifications to assemble, wire, and troubleshoot control boxes and air make-up units for paint booths."
       ]
     }
+  ],
+  skills: [
+    { title: "Programming languages", items: ["Python", "JavaScript", "Dart", "SQL", "HTML", "CSS", "Java", "C", "C++", "Swift", "PHP"] },
+    { title: "Front-end development", items: ["Flutter", "Responsive web design", "UI implementation", "BLoC", "Riverpod"] },
+    { title: "Back-end development", items: ["Python", "FastAPI", "REST API integration", "JSON", "Application architecture"] },
+    { title: "Databases", items: ["MySQL", "SQLite", "Cloud Firestore (emulator)"] },
+    { title: "Development tools", items: ["Git", "GitHub", "Visual Studio Code", "Android Studio", "Xcode", "Visual Studio"] },
+    { title: "AI and automation", items: ["Local model integration", "Ollama", "Stable Diffusion", "ComfyUI", "Kokoro", "FFmpeg", "Python workflows", "AI-assisted development"] },
+    { title: "Industrial technology", items: ["Automated manufacturing", "Electrical troubleshooting", "CNC programming", "Arduino", "Raspberry Pi"] },
+    { title: "Current study", items: ["C# and .NET", "Full-stack web development", "CODESYS", "PLC ladder logic"] }
   ],
   education: [
-    {
-      school: "University of North Carolina at Greensboro",
-      degree: "Bachelor in Computer Science",
-      duration: "2015 - 2019"
-    },
-    {
-      school: "Guilford College",
-      degree: "Computer Science",
-      duration: "2013 - 2015"
-    },
-    {
-      school: "Walter Hines Page High School",
-      degree: "High School Diploma",
-      duration: "2009 - 2013"
-    }
+    { school: "University of North Carolina at Greensboro", degree: "Bachelor of Science in Computer Science", duration: "2015 – 2019", note: "Graduated in 2019" }
   ],
   certifications: {
-    defaultId: "sqlcert",
+    program: "Microsoft Full-Stack Developer Professional Certificate",
+    programUrl: "https://www.coursera.org/professional-certificates/microsoft-full-stack-developer",
     categories: {
       software: "Software & Cybersecurity",
       mobile: "Mobile Development Coursework",
       automation: "Industrial Automation",
       trades: "Trades & Safety"
     }
-  },
-  galleryImages: [
-    "gallery/image1.jpeg",
-    "gallery/image2.jpeg",
-    "gallery/image3.jpeg",
-    "gallery/image4.jpeg",
-    "gallery/image5.jpeg",
-    "gallery/image6.jpeg",
-    "gallery/image7.jpeg",
-    "gallery/image8.jpeg",
-    "gallery/image9.jpeg",
-    "gallery/image10.jpeg",
-    "gallery/image11.jpeg",
-    "gallery/image12.jpeg",
-    "gallery/image13.jpeg",
-    "gallery/image14.jpeg",
-    "gallery/image15.jpeg"
-  ]
+  }
 };

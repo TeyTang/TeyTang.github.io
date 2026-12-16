@@ -3,468 +3,546 @@
     "id": "sqlcert",
     "name": "Certified SQL Developer",
     "category": "software",
-    "file": "certs/certificate_of_completion_sql.pdf"
+    "file": "certs/certificate_of_completion_sql.pdf",
+    "issuer": "W3Schools"
   },
   {
     "id": "foundations-full-stack",
     "name": "Foundations of Coding Full-Stack",
     "category": "software",
-    "file": "certs/foundation of coding full-stack.pdf"
+    "file": "certs/foundation of coding full-stack.pdf",
+    "issuer": "Microsoft via Coursera"
   },
   {
     "id": "intro-csharp",
     "name": "Introduction to Programming With C#",
     "category": "software",
-    "file": "certs/intro to c #.pdf"
+    "file": "certs/intro to c #.pdf",
+    "issuer": "Microsoft via Coursera"
   },
   {
     "id": "web-hackers-toolbox",
     "name": "Web Hacker's Toolbox - Tools Used by Successful Hackers",
     "category": "software",
-    "file": "certs/Web Hacker's Toolbox - Tools Used by Successful Hackers.pdf"
+    "file": "certs/Web Hacker's Toolbox - Tools Used by Successful Hackers.pdf",
+    "issuer": "Packt via Coursera"
   },
   {
     "id": "tcfafdc",
-    "name": "The complete Flutter And Firebase Developer course",
+    "name": "The Complete Flutter and Firebase Developer Course",
     "category": "software",
-    "file": "certs/FlutterAndFirebaseCert.pdf"
+    "file": "certs/FlutterAndFirebaseCert.pdf",
+    "issuer": "Udemy"
   },
   {
     "id": "etsd",
-    "name": "Electrical-Trade-School-Diploma",
+    "name": "Electrical Trade School Diploma",
     "category": "trades",
-    "file": "certs/Electrical-Trade-School-Diploma.pdf"
+    "file": "certs/Electrical-Trade-School-Diploma.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "hrtsc",
     "name": "HVAC Residential Trade School Diploma",
     "category": "trades",
-    "file": "certs/HVAC_Residential_Trade_School_Certificate.pdf"
+    "file": "certs/HVAC_Residential_Trade_School_Certificate.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "hctsc",
     "name": "HVAC Commercial Trade School Diploma",
     "category": "trades",
-    "file": "certs/HVAC-Commercial-Trade-School-Certificate.pdf"
+    "file": "certs/HVAC-Commercial-Trade-School-Certificate.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "aet",
     "name": "Advanced Electrical Troubleshooting",
     "category": "trades",
-    "file": "certs/Advanced Electrical Troubleshooting.pdf"
+    "file": "certs/Advanced Electrical Troubleshooting.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "ahd",
     "name": "Air Handling and Distribution",
     "category": "trades",
-    "file": "certs/Air Handling and Distribution.pdf"
+    "file": "certs/Air Handling and Distribution.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "as",
     "name": "Airflow Systems",
     "category": "trades",
-    "file": "certs/Airflow Systems.pdf"
+    "file": "certs/Airflow Systems.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "besc",
     "name": "Basic Electrical Systems & Controls",
     "category": "trades",
-    "file": "certs/Basic Electrical Systems & Controls.pdf"
+    "file": "certs/Basic Electrical Systems & Controls.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "bw",
     "name": "Basic Wiring",
     "category": "trades",
-    "file": "certs/Basic Wiring.pdf"
+    "file": "certs/Basic Wiring.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "crs",
     "name": "Commercial Refrigeration Systems",
     "category": "trades",
-    "file": "certs/Commercial Refrigeration Systems.pdf"
+    "file": "certs/Commercial Refrigeration Systems.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "cad1",
-    "name": "Complete Android Development (Part 1 of 29)- Get Started",
+    "name": "Complete Android Development (Part 1 of 29): Get Started",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 1 of 29)- Get Started.pdf"
+    "file": "certs/Complete Android Development (Part 1 of 29)- Get Started.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad2",
-    "name": "Complete Android Development (Part 2 of 29)- Development Intro",
+    "name": "Complete Android Development (Part 2 of 29): Development Intro",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 2 of 29)- Development Intro.pdf"
+    "file": "certs/Complete Android Development (Part 2 of 29)- Development Intro.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad3",
-    "name": "Complete Android Development (Part 3 of 29)- Android Ins and Outs",
+    "name": "Complete Android Development (Part 3 of 29): Android Ins and Outs",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 3 of 29)- Android Ins and Outs.pdf"
+    "file": "certs/Complete Android Development (Part 3 of 29)- Android Ins and Outs.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad4",
-    "name": "Complete Android Development (Part 4 of 29)- Quiz Application",
+    "name": "Complete Android Development (Part 4 of 29): Quiz Application",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 4 of 29)- Quiz Application.pdf"
+    "file": "certs/Complete Android Development (Part 4 of 29)- Quiz Application.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad5",
-    "name": "Complete Android Development (Part 5 of 29)- Connect to the Web",
+    "name": "Complete Android Development (Part 5 of 29): Connect to the Web",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 5 of 29)- Connect to the Web.pdf"
+    "file": "certs/Complete Android Development (Part 5 of 29)- Connect to the Web.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad6",
-    "name": "Complete Android Development (Part 6 of 29)- Trivia Application",
+    "name": "Complete Android Development (Part 6 of 29): Trivia Application",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 6 of 29)- Trivia Application.pdf"
+    "file": "certs/Complete Android Development (Part 6 of 29)- Trivia Application.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad7",
-    "name": "Complete Android Development (Part 7 of 29)- Persistence Shared Prefs",
+    "name": "Complete Android Development (Part 7 of 29): Persistence Shared Prefs",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 7 of 29)- Persistence Shared Prefs.pdf"
+    "file": "certs/Complete Android Development (Part 7 of 29)- Persistence Shared Prefs.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad8",
-    "name": "Complete Android Development (Part 8 of 29)- Persistence and Database",
+    "name": "Complete Android Development (Part 8 of 29): Persistence and Database",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 8 of 29)- Persistence and Database.pdf"
+    "file": "certs/Complete Android Development (Part 8 of 29)- Persistence and Database.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad9",
-    "name": "Complete Android Development (Part 9 of 29)- Listview and RecyclerView",
+    "name": "Complete Android Development (Part 9 of 29): Listview and RecyclerView",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 9 of 29)- Listview and RecyclerView.pdf"
+    "file": "certs/Complete Android Development (Part 9 of 29)- Listview and RecyclerView.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad10",
-    "name": "Complete Android Development (Part 10 of 29)- Baby Needs App",
+    "name": "Complete Android Development (Part 10 of 29): Baby Needs App",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 10 of 29)- Baby Needs App.pdf"
+    "file": "certs/Complete Android Development (Part 10 of 29)- Baby Needs App.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad11",
-    "name": "Complete Android Development (Part 11 of 29)- More Baby Needs App",
+    "name": "Complete Android Development (Part 11 of 29): More Baby Needs App",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 11 of 29)- More Baby Needs App.pdf"
+    "file": "certs/Complete Android Development (Part 11 of 29)- More Baby Needs App.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad12",
-    "name": "Complete Android Development (Part 12 of 29)- Android Room",
+    "name": "Complete Android Development (Part 12 of 29): Android Room",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 12 of 29)- Android Room.pdf"
+    "file": "certs/Complete Android Development (Part 12 of 29)- Android Room.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad13",
-    "name": "Complete Android Development (Part 13 of 29)- Location and Maps",
+    "name": "Complete Android Development (Part 13 of 29): Location and Maps",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 13 of 29)- Location and Maps.pdf"
+    "file": "certs/Complete Android Development (Part 13 of 29)- Location and Maps.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad14",
-    "name": "Complete Android Development (Part 14 of 29)- More Location and Maps",
+    "name": "Complete Android Development (Part 14 of 29): More Location and Maps",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 14 of 29)- More Location and Maps.pdf"
+    "file": "certs/Complete Android Development (Part 14 of 29)- More Location and Maps.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad15",
-    "name": "Complete Android Development (Part 15 of 29)- Earthquake App",
+    "name": "Complete Android Development (Part 15 of 29): Earthquake App",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 15 of 29)- Earthquake App.pdf"
+    "file": "certs/Complete Android Development (Part 15 of 29)- Earthquake App.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad16",
-    "name": "Complete Android Development (Part 16 of 29)- Finish Earthquake App",
+    "name": "Complete Android Development (Part 16 of 29): Finish Earthquake App",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 16 of 29)- Finish Earthquake App.pdf"
+    "file": "certs/Complete Android Development (Part 16 of 29)- Finish Earthquake App.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad17",
-    "name": "Complete Android Development (Part 17 of 29)- Android Media",
+    "name": "Complete Android Development (Part 17 of 29): Android Media",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 17 of 29)- Android Media.pdf"
+    "file": "certs/Complete Android Development (Part 17 of 29)- Android Media.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad18",
-    "name": "Complete Android Development (Part 18 of 29)- Android Animation",
+    "name": "Complete Android Development (Part 18 of 29): Android Animation",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 18 of 29)- Android Animation.pdf"
+    "file": "certs/Complete Android Development (Part 18 of 29)- Android Animation.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad19",
-    "name": "Complete Android Development (Part 19 of 29)- Fragments in Android",
+    "name": "Complete Android Development (Part 19 of 29): Fragments in Android",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 19 of 29)- Fragments in Android.pdf"
+    "file": "certs/Complete Android Development (Part 19 of 29)- Fragments in Android.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad20",
-    "name": "Complete Android Development (Part 20 of 29)- More Fragments in Android",
+    "name": "Complete Android Development (Part 20 of 29): More Fragments in Android",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 20 of 29)- More Fragments in Android.pdf"
+    "file": "certs/Complete Android Development (Part 20 of 29)- More Fragments in Android.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad21",
-    "name": "Complete Android Development (Part 21 of 29)- Realtime Database",
+    "name": "Complete Android Development (Part 21 of 29): Realtime Database",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 21 of 29)- Realtime Database.pdf"
+    "file": "certs/Complete Android Development (Part 21 of 29)- Realtime Database.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad22",
-    "name": "Complete Android Development (Part 22 of 29)- Journal Application",
+    "name": "Complete Android Development (Part 22 of 29): Journal Application",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 22 of 29)- Journal Application.pdf"
+    "file": "certs/Complete Android Development (Part 22 of 29)- Journal Application.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad23",
-    "name": "Complete Android Development (Part 23 of 29)- Setup Journal Post Screen",
+    "name": "Complete Android Development (Part 23 of 29): Setup Journal Post Screen",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 23 of 29)- Setup Journal Post Screen.pdf"
+    "file": "certs/Complete Android Development (Part 23 of 29)- Setup Journal Post Screen.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad24",
-    "name": "Complete Android Development (Part 24 of 29)- List Activity and RecycleView Adapter",
+    "name": "Complete Android Development (Part 24 of 29): List Activity and RecycleView Adapter",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 24 of 29)- List Activity and RecycleView Adapter.pdf"
+    "file": "certs/Complete Android Development (Part 24 of 29)- List Activity and RecycleView Adapter.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad25",
-    "name": "Complete Android Development (Part 25 of 29)- UI Issues",
+    "name": "Complete Android Development (Part 25 of 29): UI Issues",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 25 of 29)- UI Issues.pdf"
+    "file": "certs/Complete Android Development (Part 25 of 29)- UI Issues.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad26",
-    "name": "Complete Android Development (Part 26 of 29)- Drawing in Android",
+    "name": "Complete Android Development (Part 26 of 29): Drawing in Android",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 26 of 29)- Drawing in Android.pdf"
+    "file": "certs/Complete Android Development (Part 26 of 29)- Drawing in Android.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad27",
-    "name": "Complete Android Development (Part 27 of 29)- Machine Learning",
+    "name": "Complete Android Development (Part 27 of 29): Machine Learning",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 27 of 29)- Machine Learning.pdf"
+    "file": "certs/Complete Android Development (Part 27 of 29)- Machine Learning.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad28",
-    "name": "Complete Android Development (Part 28 of 29)- Android Tools and Monetizing",
+    "name": "Complete Android Development (Part 28 of 29): Android Tools and Monetizing",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 28 of 29)- Android Tools and Monetizing.pdf"
+    "file": "certs/Complete Android Development (Part 28 of 29)- Android Tools and Monetizing.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "cad29",
-    "name": "Complete Android Development (Part 29 of 29)- Publishing Apps",
+    "name": "Complete Android Development (Part 29 of 29): Publishing Apps",
     "category": "mobile",
-    "file": "certs/Complete Android Development (Part 29 of 29)- Publishing Apps.pdf"
+    "file": "certs/Complete Android Development (Part 29 of 29)- Publishing Apps.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "ccs",
     "name": "Complete Chiller Systems",
     "category": "trades",
-    "file": "certs/Complete Chiller Systems.pdf"
+    "file": "certs/Complete Chiller Systems.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "residential-systems",
     "name": "Complete Residential Systems",
     "category": "trades",
-    "file": "certs/Complete Residential Systems.pdf"
+    "file": "certs/Complete Residential Systems.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "crac",
     "name": "Computer Room Air Conditioning",
     "category": "trades",
-    "file": "certs/Computer Room Air Conditioning.pdf"
+    "file": "certs/Computer Room Air Conditioning.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "esbtc",
-    "name": "Electrical Safety Basics- Terms and Concepts",
+    "name": "Electrical Safety Basics: Terms and Concepts",
     "category": "trades",
-    "file": "certs/Electrical Safety Basics- Terms and Concepts.pdf"
+    "file": "certs/Electrical Safety Basics- Terms and Concepts.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "esrwp",
     "name": "Electrical Safety Related Work Practices & the 2021 NFPA 70E for Electrical Workers",
     "category": "trades",
-    "file": "certs/Electrical Safety Related Work Practices & the 2021 NFPA 70E for Electrical Workers.pdf"
+    "file": "certs/Electrical Safety Related Work Practices & the 2021 NFPA 70E for Electrical Workers.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "ef",
     "name": "Electricity Fundamentals",
     "category": "trades",
-    "file": "certs/Electricity Fundamentals.pdf"
+    "file": "certs/Electricity Fundamentals.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "euc",
-    "name": "EPA 608 Universal Certificate",
+    "name": "EPA 608 Certification (Universal)",
     "category": "trades",
-    "file": "certs/EPA 608 Universal Certificate.pdf"
+    "file": "certs/EPA 608 Universal Certificate.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "htrde",
     "name": "How to Read a Drawing - Electrical",
     "category": "trades",
-    "file": "certs/How to Read a Drawing - Electrical.pdf"
+    "file": "certs/How to Read a Drawing - Electrical.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "iet",
     "name": "Intro to Electrical Troubleshooting",
     "category": "trades",
-    "file": "certs/Intro to Electrical Troubleshooting.pdf"
+    "file": "certs/Intro to Electrical Troubleshooting.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "ith",
     "name": "Intro to HVAC",
     "category": "trades",
-    "file": "certs/Intro to HVAC.pdf"
+    "file": "certs/Intro to HVAC.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "ibea",
     "name": "Introduction to being an Electrician Apprentice",
     "category": "trades",
-    "file": "certs/Introduction to being an Electrician Apprentice.pdf"
+    "file": "certs/Introduction to being an Electrician Apprentice.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "ics",
     "name": "Introduction to Commercial Systems",
     "category": "trades",
-    "file": "certs/Introduction to Commercial Systems.pdf"
+    "file": "certs/Introduction to Commercial Systems.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "iplc",
     "name": "Introduction to Programmable Logic Controllers",
     "category": "automation",
-    "file": "certs/Introduction to Programmable Logic Controllers.pdf"
+    "file": "certs/Introduction to Programmable Logic Controllers.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "kht",
     "name": "Key Hand Tools",
     "category": "trades",
-    "file": "certs/Key Hand Tools.pdf"
+    "file": "certs/Key Hand Tools.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "mnswplt",
     "name": "Maintenance & Non-Standard Work Project Leader Training",
     "category": "trades",
-    "file": "certs/Maintenance & Non-Standard Work Project Leader Training.pdf"
+    "file": "certs/Maintenance & Non-Standard Work Project Leader Training.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "mdwfd1",
-    "name": "Mobile Development with Flutter and Dart (Part 1 of 16)- Installation",
+    "name": "Mobile Development with Flutter and Dart (Part 1 of 16): Installation",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 1 of 16)- Installation.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 1 of 16)- Installation.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "mdwfd2",
-    "name": "Mobile Development with Flutter and Dart (Part 2 of 16)- Introduction to Dart",
+    "name": "Mobile Development with Flutter and Dart (Part 2 of 16): Introduction to Dart",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 2 of 16)- Introduction to Dart.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 2 of 16)- Introduction to Dart.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "mdwfd3",
-    "name": "Mobile Development with Flutter and Dart (Part 3 of 16)- Operators",
+    "name": "Mobile Development with Flutter and Dart (Part 3 of 16): Operators",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 3 of 16)- Operators.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 3 of 16)- Operators.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "mdwfd4",
-    "name": "Mobile Development with Flutter and Dart (Part 4 of 16)- Introduction to Classes",
+    "name": "Mobile Development with Flutter and Dart (Part 4 of 16): Introduction to Classes",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 4 of 16)- Introduction to Classes.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 4 of 16)- Introduction to Classes.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "mdwfd5",
-    "name": "Mobile Development with Flutter and Dart (Part 5 of 16)- Collections",
+    "name": "Mobile Development with Flutter and Dart (Part 5 of 16): Collections",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 5 of 16)- Collections.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 5 of 16)- Collections.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "mdwfd6",
-    "name": "Mobile Development with Flutter and Dart (Part 6 of 16)- Flutter",
+    "name": "Mobile Development with Flutter and Dart (Part 6 of 16): Flutter",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 6 of 16)- Flutter.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 6 of 16)- Flutter.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "mdwfd7",
-    "name": "Mobile Development with Flutter and Dart (Part 7 of 16)- Tip Calculator App",
+    "name": "Mobile Development with Flutter and Dart (Part 7 of 16): Tip Calculator App",
     "category": "mobile",
-    "file": "certs/Mobile Development with Flutter and Dart (Part 7 of 16)- Tip Calculator App.pdf"
+    "file": "certs/Mobile Development with Flutter and Dart (Part 7 of 16)- Tip Calculator App.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "otplc",
     "name": "OATV Introduction to Programmable Logic Controllers",
     "category": "automation",
-    "file": "certs/OATV Introduction to Programmable Logic Controllers.pdf"
+    "file": "certs/OATV Introduction to Programmable Logic Controllers.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "opmp",
     "name": "OATV PE Mitsubishi PLC",
     "category": "automation",
-    "file": "certs/OATV PE Mitsubishi PLC.pdf"
+    "file": "certs/OATV PE Mitsubishi PLC.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "otbp",
     "name": "OATV Toyopuc Basic PLC",
     "category": "automation",
-    "file": "certs/OATV Toyopuc Basic PLC.pdf"
+    "file": "certs/OATV Toyopuc Basic PLC.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "otsp",
     "name": "OATV Toyopuc Safety PLC",
     "category": "automation",
-    "file": "certs/OATV Toyopuc Safety PLC.pdf"
+    "file": "certs/OATV Toyopuc Safety PLC.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "o1c2s",
     "name": "OSHA 10 Horas Construcción 2.0",
     "category": "trades",
-    "file": "certs/OSHA 10 Horas Construcción 2.0.pdf"
+    "file": "certs/OSHA 10 Horas Construcción 2.0.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "o1c2e",
     "name": "OSHA 10 Hour Construction",
     "category": "trades",
-    "file": "certs/OSHA 10 Hour Construction.pdf"
+    "file": "certs/OSHA 10 Hour Construction.pdf",
+    "issuer": "Toyota OLT"
   },
   {
     "id": "ppe",
     "name": "Personal Protective Equipment",
     "category": "trades",
-    "file": "certs/Personal Protective Equipment.pdf"
+    "file": "certs/Personal Protective Equipment.pdf",
+    "issuer": "BizLibrary"
   },
   {
     "id": "p",
     "name": "Piping",
     "category": "trades",
-    "file": "certs/Piping.pdf"
+    "file": "certs/Piping.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "redb",
     "name": "Reading Electrical Drawings & Blueprints",
     "category": "trades",
-    "file": "certs/Reading Electrical Drawings & Blueprints.pdf"
+    "file": "certs/Reading Electrical Drawings & Blueprints.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "tm",
     "name": "Trade Math",
     "category": "trades",
-    "file": "certs/Trade Math.pdf"
+    "file": "certs/Trade Math.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "tscc3",
     "name": "TU Series Circuit Calculations 301",
     "category": "trades",
-    "file": "certs/TU Series Circuit Calculations 301.pdf"
+    "file": "certs/TU Series Circuit Calculations 301.pdf",
+    "issuer": "Tooling U"
   },
   {
     "id": "uam",
     "name": "Using A Multimeter",
     "category": "trades",
-    "file": "certs/Using A Multimeter.pdf"
+    "file": "certs/Using A Multimeter.pdf",
+    "issuer": "SkillCat"
   },
   {
     "id": "wd",
     "name": "Wiring Diagrams",
     "category": "trades",
-    "file": "certs/Wiring Diagrams.pdf"
+    "file": "certs/Wiring Diagrams.pdf",
+    "issuer": "SkillCat"
   }
 ]
